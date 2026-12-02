@@ -1,0 +1,117 @@
+:root{
+  --papper:#FBF7EF;
+  --kant:#E3D9C7;
+  --ink:#2C2A26;
+  --damp:#6E6758;
+  --accent:#2E7D4F;
+  --guld:#E8B94A;
+  --fel:#C9453D;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--papper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+
+/* ---------- startskärm ---------- */
+#startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
+.startinre{max-width:680px;width:100%;text-align:center;padding:8px 4px 20px}
+#startkotte svg{width:104px;height:104px;display:block;margin:0 auto 4px}
+h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
+.starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0;text-align:left}
+.starttext.liten{color:var(--damp);font-size:.95rem;text-align:center}
+.play{margin:14px auto 6px;display:block;min-width:200px;min-height:64px;font-size:1.4rem;font-weight:700;
+  background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 34px}
+.larare{margin-top:16px;text-align:left;background:#fff;border:1px solid var(--kant);border-radius:12px;padding:12px 16px}
+.larare h2{font-size:1rem;margin:.2rem 0 .5rem;color:var(--accent)}
+.larare p{font-size:.9rem;line-height:1.45;color:var(--damp);margin:.4rem 0}
+.version{font-size:.8rem;color:var(--damp);margin:.7rem 0 0;text-align:center}
+
+/* ---------- HUD (Kottens hörn uppe till vänster lämnas tomt) ---------- */
+#hud{flex:0 0 auto;position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px 6px 92px;flex-wrap:wrap}
+#nivaKnapp{min-height:44px;min-width:96px;font-size:1rem;font-weight:600;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:8px 16px;color:var(--ink)}
+.stjarna{color:var(--guld);font-size:1.4rem}
+#stjarnText{font-weight:700;font-size:1.2rem;min-width:1.4em}
+#prickar{margin-left:auto;display:flex;gap:6px;align-items:center}
+#prickar i{width:12px;height:12px;border-radius:50%;background:var(--kant);display:inline-block}
+#prickar i.gjord{background:var(--accent)}
+#prickar i.nu{background:var(--guld);transform:scale(1.25)}
+#ljud{min-width:48px;min-height:48px;font-size:1.3rem;background:#fff;border:2px solid var(--kant);border-radius:12px}
+
+/* ---------- spelplan ---------- */
+#spel{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:6px 12px 12px 92px;min-height:0}
+#fragText{font-size:1.25rem;line-height:1.35;margin:2px 0 0;font-weight:600;max-width:940px}
+#scen{flex:1 1 auto;position:relative;min-height:140px;background:#fff;border:2px solid var(--kant);border-radius:16px;overflow:hidden}
+#duk{display:block;width:100%;height:100%}
+#kotte{position:absolute;width:60px;height:60px;right:10px;bottom:6px;pointer-events:none}
+#kotte svg{width:100%;height:100%;display:block}
+#kotte.hopp{animation:hopp .28s ease}
+@keyframes hopp{0%,100%{margin-top:0}45%{margin-top:-14px}}
+
+/* ---------- svarsknappar (tre stora brickor, egen rad) ---------- */
+#svar{display:flex;gap:10px;flex-wrap:nowrap}
+.svarKnapp{flex:1 1 0;min-width:0;min-height:76px;font-size:1.5rem;font-weight:800;
+  background:#fff;border:3px solid var(--kant);border-radius:16px;color:var(--ink);
+  padding:8px 6px;letter-spacing:.4px}
+.svarKnapp:active{background:#E4F3E8;border-color:var(--accent)}
+.svarKnapp.ratt{background:#E4F3E8;border-color:var(--accent);color:#1a6b39}
+.svarKnapp.felval{border-color:var(--fel);color:var(--fel)}
+.svarKnapp.pulse{animation:puls 1s ease infinite}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(232,185,74,.6)}50%{box-shadow:0 0 0 8px rgba(232,185,74,.25)}}
+.svarKnapp[disabled]{cursor:default}
+
+#svarText{min-height:1.4em;font-size:1.1rem;line-height:1.35;margin:0;font-weight:600}
+#svarText.ratt{color:#1a8a44}
+
+/* ---------- slutruta ---------- */
+#ruta{position:fixed;inset:0;background:var(--papper);display:grid;place-items:center;z-index:60;padding:20px}
+.ruteinre{text-align:center;max-width:520px}
+#rutaKotte svg{width:96px;height:96px;margin:0 auto 8px}
+#rutaText{font-size:1.4rem;font-weight:700;margin:.4rem 0}
+#rutaSiffra{font-size:1.1rem;color:var(--damp);margin-bottom:14px}
+#rutaKnapp{min-height:64px;min-width:200px;font-size:1.5rem;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:16px;padding:14px 30px}
+
+@media (prefers-reduced-motion: reduce){
+  #kotte.hopp{animation:none}
+  .svarKnapp.pulse{animation:none;border-color:var(--guld);border-width:4px}
+  .las.mal{animation:none}
+}
+@media (max-width:700px){
+  #fragText{font-size:1.06rem}
+  #scen{min-height:120px}
+  #kotte{width:46px;height:46px}
+  .svarKnapp{min-height:64px;font-size:1.2rem}
+}
+@media (max-height:620px){
+  #scen{min-height:100px}
+  #fragText{font-size:1rem}
+  .svarKnapp{min-height:56px}
+}
+
+/* ---------- Matbordet: egen accent + brickor med färgkant och ord som får plats ---------- */
+:root{--accent:#B4552D;--lera:#B4552D}
+.play,#rutaKnapp{background:var(--accent)}
+.svarKnapp{font-size:clamp(.95rem,2.1vw,1.25rem);line-height:1.2;white-space:normal;
+  border-top-width:10px;border-top-style:solid;border-top-color:var(--guld);
+  padding:8px 6px;word-break:break-word;hyphens:auto}
+@media (max-width:430px){.svarKnapp{font-size:.92rem;min-height:70px}}
+/* ---------- Rumsorden: egen accent + bildkort i nivå 2 ---------- */
+:root{--accent:#2F6F9F;--lera:#2F6F9F}
+.play,#rutaKnapp{background:var(--accent)}
+.svarKnapp{font-size:clamp(.95rem,2.2vw,1.3rem);line-height:1.2;white-space:normal;
+  border-top-width:10px;border-top-style:solid;border-top-color:var(--guld);
+  padding:8px 6px;word-break:break-word;hyphens:auto}
+.svarKnapp.bilj{padding:0;overflow:hidden;background:#fff}
+.svarKnapp.bilj canvas{display:block;width:100%;height:100%;min-height:96px}
+.svarKnapp.bilj{min-height:110px}
+@media (max-width:430px){
+  .svarKnapp{font-size:.92rem;min-height:70px}
+  .svarKnapp.bilj{min-height:88px}
+}
+@media (max-width:430px){
+  #svar{flex-direction:column;gap:6px}
+  #svar .svarKnapp:not(.bilj){width:100%;min-height:50px;font-size:1.06rem;padding:6px 8px}
+  #svar .svarKnapp.bilj{min-height:96px}
+}

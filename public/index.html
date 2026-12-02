@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Rumsorden – engelska rumsord, åk 4–6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-02">
+<meta name="description" content="Rumsorden i engelska åk 4–6: se på bilden och välj rätt engelskt rumsord – in, on, under, behind, in front of, next to. Frågorna läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Rumsorden</h1>
+    <p class="starttext">Var är Kotten? Först ser du på bilden och väljer rätt engelsk rad: <em>in the box</em>, <em>on the box</em>, <em>under the table</em>. Sedan lyssnar du på en instruktion och väljer den bild som stämmer. Till sist fattas ett ord i meningen och du väljer rätt rumsord. Fel kostar inget: rätt svar lyser upp efter två försök och du kör vidare.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, engelska. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, engelska åk 4–6:</strong> ”Språkliga företeelser, däribland uttal, ord och fasta språkliga uttryck, grammatiska strukturer samt stavning, i det språk eleverna möter.” (EN.4-6.2.8) och ”Vardagliga situationer, intressen, personer, platser, aktiviteter och händelser.” (EN.4-6.1.2)</p>
+      <p>Appen tränar de sex vanligaste rumsorden – <em>in, on, under, behind, in front of, next to</em> – i tre steg: känna igen frasen till en bild, förstå en muntlig instruktion och välja bild, och fylla i det ord som fattas i en mening. Varje mening sägs på engelska och står också skriven, så appen fungerar med ljudet avstängt.</p>
+      <p>Rumsorden är hämtade ur det centrala innehållet för engelska åk 4–6 och citerade ordagrant ur Skolverket, Lgr22. Allt ritas i kod; inga bilder, typsnitt eller skript laddas utifrån förutom katalogens egen kodsnutt. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-02</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen" role="img" aria-label="Bilden med Kotten">
+    <canvas id="duk"></canvas>
+  </div>
+  <div id="svar" role="group" aria-label="Svar"></div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <div id="rutaSiffra"></div>
+    <button id="rutaKnapp" type="button" aria-label="Nästa nivå">▶</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
