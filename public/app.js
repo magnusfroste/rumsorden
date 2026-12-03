@@ -69,11 +69,32 @@ function kattRita(c, x, base, s) {
   c.drawImage(KATT_BILD, x - d / 2, base - d * 0.975, d, d);
 }
 
-function ladaRita(c, cx, base, bw, bh) {
+/* an open box: the back wall and the dark inside, drawn before what is in it */
+function ladaOppning(c, cx, base, bw, bh) {
+  const mork = '#8E5B2E', insida = '#5E3B1C';
+  const top = base - bh, h = bh * 0.16;
+  c.fillStyle = insida;
+  c.beginPath(); c.roundRect(cx - bw / 2, top - h, bw, h + bh * 0.2, Math.min(6, bw * 0.04)); c.fill();
+  c.strokeStyle = mork; c.lineWidth = Math.max(2, bw * 0.03); c.stroke();
+}
+
+function ladaRita(c, cx, base, bw, bh, oppen) {
   const front = '#C08A52', mork = '#8E5B2E', lock = '#D2A06A';
   c.fillStyle = front;
   c.beginPath(); c.roundRect(cx - bw / 2, base - bh, bw, bh, Math.min(8, bw * 0.05)); c.fill();
   c.strokeStyle = mork; c.lineWidth = Math.max(2, bw * 0.03); c.stroke();
+  if (oppen) {
+    // the front edge of the open box
+    c.fillStyle = lock;
+    c.beginPath(); c.roundRect(cx - bw / 2, base - bh, bw, bh * 0.1, Math.min(4, bw * 0.03)); c.fill();
+    c.strokeStyle = mork; c.lineWidth = Math.max(2, bw * 0.025); c.stroke();
+    c.strokeStyle = mork; c.lineWidth = Math.max(1.5, bw * 0.018);
+    [-0.28, 0.28].forEach(function (f) {
+      c.beginPath(); c.moveTo(cx + bw * f, base - bh * 0.78);
+      c.lineTo(cx + bw * f, base - bh * 0.05); c.stroke();
+    });
+    return;
+  }
   // lock
   c.fillStyle = lock;
   c.beginPath(); c.roundRect(cx - bw * 0.54, base - bh, bw * 1.08, bh * 0.17, Math.min(6, bw * 0.04)); c.fill();
@@ -121,11 +142,14 @@ function ritaScen(c, w, h, u, nv) {
       ladaRita(c, w * 0.68, floor, bw, bh);
       kattRita(c, w * 0.30, floor, s * 0.92);
     } else if (pos === 'behind') {
-      kattRita(c, bx, floor - bh * 0.42, s);
+      /* behind: off to one side, half hidden by the closed box, tail beside it */
+      kattRita(c, bx + bw * 0.42, floor - bh * 0.16, s * 0.92);
       ladaRita(c, bx, floor, bw, bh);
     } else if (pos === 'in') {
-      kattRita(c, bx, floor - bh * 0.34, s);
-      ladaRita(c, bx, floor, bw, bh);
+      /* in: an open box, only the head and ears stick up out of it */
+      ladaOppning(c, bx, floor, bw, bh);
+      kattRita(c, bx, floor - bh + s * 0.9 * 0.86 * 0.42, s * 0.9);
+      ladaRita(c, bx, floor, bw, bh, true);
     } else if (pos === 'on') {
       ladaRita(c, bx, floor, bw, bh);
       kattRita(c, bx, floor - bh, s * 0.86);
