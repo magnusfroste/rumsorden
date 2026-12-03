@@ -22,29 +22,11 @@ function skicka(ev, extra) {
   if (window.skolappar && window.skolappar.event) window.skolappar.event(ev, extra);
 }
 
-/* ---------- Kotten (samma figur som i hela familjen) ---------- */
+/* ---------- Kotten: Skolappar's official pictures (kotten/*.svg) ----------
+   Years 4–6: no figure on the start screen, a small one on the result screen. */
 function kotten(uttryck) {
-  const mun = {
-    glad: 'M40 62 q20 16 40 0', tanker: 'M44 64 q16 8 32 -2',
-    hejar: 'M38 60 q22 22 44 0', firar: 'M36 58 q24 26 48 0',
-    nyfiken: 'M46 64 a10 10 0 0 0 20 0'
-  }[uttryck] || 'M40 62 q20 16 40 0';
-  const blick = uttryck === 'tanker' ? 'translate(-4,-3)' : uttryck === 'nyfiken' ? 'translate(4,2)' : '';
-  return `<svg viewBox="0 0 120 120" role="img" aria-label="Kotten">
-    <ellipse cx="60" cy="46" rx="30" ry="34" fill="#8A5A33"/>
-    <ellipse cx="60" cy="40" rx="24" ry="26" fill="#A97245"/>
-    <path d="M30 30 q6 -18 20 -14 q-2 12 -8 18z" fill="#8A5A33"/>
-    <path d="M90 30 q-6 -18 -20 -14 q2 12 8 18z" fill="#8A5A33"/>
-    <circle cx="60" cy="86" r="20" fill="#8A5A33"/>
-    <circle cx="60" cy="84" r="16" fill="#A97245"/>
-    <g transform="${blick}">
-      <circle cx="48" cy="44" r="9" fill="#fff"/><circle cx="72" cy="44" r="9" fill="#fff"/>
-      <circle cx="48" cy="45" r="4.6" fill="#2C2A26"/><circle cx="72" cy="45" r="4.6" fill="#2C2A26"/>
-    </g>
-    <circle cx="36" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <circle cx="84" cy="58" r="4" fill="#E7A98F" opacity=".7"/>
-    <path d="${mun}" stroke="#5C3A20" stroke-width="3" fill="none" stroke-linecap="round"/>
-  </svg>`;
+  return uttryck === 'firar' || uttryck === 'hejar'
+    ? '<img src="kotten/jublar.svg" alt="" width="72" height="72">' : '';
 }
 
 /* ---------- canvas ---------- */
@@ -76,44 +58,14 @@ function layout() {
 }
 
 /* ---------- ritade saker ---------- */
+const KOTTE_BILD = new Image();
+KOTTE_BILD.onload = function () { if (!$('#spel').hidden) layout(); };
+KOTTE_BILD.src = 'kotten/hej-utan.svg';
 function kotteRita(c, x, base, s) {
-  const hud = '#A97245', mork = '#8A5A33', ljus = '#D9B58B';
-  c.lineJoin = 'round'; c.lineCap = 'round';
-  // svans
-  c.fillStyle = mork;
-  c.beginPath();
-  c.ellipse(x - s * 0.20, base - s * 0.30, s * 0.16, s * 0.26, 0.5, 0, Math.PI * 2);
-  c.fill();
-  // kropp
-  c.fillStyle = hud;
-  c.beginPath(); c.ellipse(x, base - s * 0.30, s * 0.19, s * 0.24, 0, 0, Math.PI * 2); c.fill();
-  c.fillStyle = ljus;
-  c.beginPath(); c.ellipse(x, base - s * 0.28, s * 0.12, s * 0.17, 0, 0, Math.PI * 2); c.fill();
-  // fötter
-  c.fillStyle = mork;
-  c.beginPath(); c.ellipse(x - s * 0.10, base - s * 0.01, s * 0.07, s * 0.035, 0, 0, Math.PI * 2); c.fill();
-  c.beginPath(); c.ellipse(x + s * 0.10, base - s * 0.01, s * 0.07, s * 0.035, 0, 0, Math.PI * 2); c.fill();
-  // öron
-  c.fillStyle = mork;
-  c.beginPath(); c.moveTo(x - s * 0.17, base - s * 0.82);
-  c.quadraticCurveTo(x - s * 0.22, base - s * 1.02, x - s * 0.05, base - s * 0.93); c.closePath(); c.fill();
-  c.beginPath(); c.moveTo(x + s * 0.17, base - s * 0.82);
-  c.quadraticCurveTo(x + s * 0.22, base - s * 1.02, x + s * 0.05, base - s * 0.93); c.closePath(); c.fill();
-  // huvud
-  c.fillStyle = hud;
-  c.beginPath(); c.arc(x, base - s * 0.72, s * 0.22, 0, Math.PI * 2); c.fill();
-  // ögon
-  c.fillStyle = '#fff';
-  c.beginPath(); c.arc(x - s * 0.075, base - s * 0.75, s * 0.055, 0, Math.PI * 2); c.fill();
-  c.beginPath(); c.arc(x + s * 0.075, base - s * 0.75, s * 0.055, 0, Math.PI * 2); c.fill();
-  c.fillStyle = '#2C2A26';
-  c.beginPath(); c.arc(x - s * 0.070, base - s * 0.745, s * 0.028, 0, Math.PI * 2); c.fill();
-  c.beginPath(); c.arc(x + s * 0.080, base - s * 0.745, s * 0.028, 0, Math.PI * 2); c.fill();
-  // nos och mun
-  c.fillStyle = '#5C3A20';
-  c.beginPath(); c.arc(x, base - s * 0.68, s * 0.022, 0, Math.PI * 2); c.fill();
-  c.strokeStyle = '#5C3A20'; c.lineWidth = Math.max(1.2, s * 0.018);
-  c.beginPath(); c.arc(x, base - s * 0.665, s * 0.055, 0.25, Math.PI - 0.25); c.stroke();
+  /* Kotten in the scene: Skolappar's official picture, feet on (x, base) */
+  if (!KOTTE_BILD.complete || !KOTTE_BILD.naturalWidth) return;
+  const d = s * 0.86;
+  c.drawImage(KOTTE_BILD, x - d / 2, base - d * 0.975, d, d);
 }
 
 function ladaRita(c, cx, base, bw, bh) {
