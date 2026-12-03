@@ -1,122 +1,122 @@
 [
  {
   "text": "Välkommen! Här tränar du engelska rumsord. Lyssna och titta på bilden.",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Nivån är klar!",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Alla nivåer är klara! Du kan rumsorden på engelska!",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Ljudet är av. Du kan fortsätta tyst.",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
-  "text": "Nivå 1. Var är Kotten? Lyssna och välj rätt rad.",
-  "voice": "sv-SE-SofieNeural"
+  "text": "Nivå 1. Var är katten? Lyssna och välj rätt rad.",
+  "voice": "omni"
  },
  {
   "text": "Inte den. Lyssna på meningen en gång till och titta på bilden.",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Nivå 2. Lyssna och välj den bild som stämmer.",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Inte den bilden. Lyssna på rumsordet en gång till.",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Nivå 3. Vilket rumsord fattas i meningen?",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
   "text": "Inte det ordet. Läs meningen med bilden framför dig.",
-  "voice": "sv-SE-SofieNeural"
+  "voice": "omni"
  },
  {
-  "text": "Where is Kotten?",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Where is the cat?",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is in the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is in the box.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is in the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is in the box.",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is on the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is on the box.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is on the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is on the box.",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is under the table.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is under the table.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is under the table.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is under the table.",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is behind the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is behind the box.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is behind the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is behind the box.",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is next to the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is next to the box.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is next to the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is next to the box.",
+  "voice": "omni"
  },
  {
-  "text": "Put Kotten in front of the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Put the cat in front of the box.",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is in front of the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is in front of the box.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is in front of the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is in front of the box.",
+  "voice": "omni"
  },
  {
-  "text": "Put Kotten under the table.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Put the cat under the table.",
+  "voice": "omni"
  },
  {
-  "text": "Put Kotten behind the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Put the cat behind the box.",
+  "voice": "omni"
  },
  {
-  "text": "Put Kotten on the table.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Put the cat on the table.",
+  "voice": "omni"
  },
  {
-  "text": "Yes! Kotten is on the table.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Yes! The cat is on the table.",
+  "voice": "omni"
  },
  {
-  "text": "Kotten is on the table.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "The cat is on the table.",
+  "voice": "omni"
  },
  {
-  "text": "Put Kotten next to the box.",
-  "voice": "en-GB-SoniaNeural"
+  "text": "Put the cat next to the box.",
+  "voice": "omni"
  }
 ]

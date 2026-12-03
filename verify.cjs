@@ -57,11 +57,11 @@ D.nivaer.forEach(function (nv) {
       if (D.vis(u, nv).indexOf('___') < 0) felsa(namn + ': luckan syns inte i texten');
       if (D.vis(u, nv).indexOf(FACIT[u.pos]) >= 0) felsa(namn + ': texten avslöjar svaret');
     } else if (nv.typ === 'bildval') {
-      if (D.vis(u, nv) !== 'Put Kotten ' + FACIT[u.pos] + ' ' + OBJ_FACIT[u.obj] + '.') {
+      if (D.vis(u, nv) !== 'Put the cat ' + FACIT[u.pos] + ' ' + OBJ_FACIT[u.obj] + '.') {
         felsa(namn + ': instruktionen stämmer inte: ' + D.vis(u, nv));
       }
     } else {
-      if (D.vis(u, nv) !== 'Where is Kotten?') felsa(namn + ': frågetexten är ' + D.vis(u, nv));
+      if (D.vis(u, nv) !== 'Where is the cat?') felsa(namn + ': frågetexten är ' + D.vis(u, nv));
     }
 
     /* replikerna talas på engelska – inga svenska tecken, ingen tom sträng */
@@ -101,19 +101,12 @@ if (saknas) felsa(saknas + ' meningar utan nyckel');
 if (filSaknas) felsa(filSaknas + ' nycklar utan mp3-fil');
 ok(unika.length + ' talade meningar, alla med nyckel och fil (' + Object.keys(lines).length + ' i lines.js)');
 
-/* engelska meningar ska ha den engelska rösten i stemmer.json */
+/* every sentence in stemmer.json is recorded with Shipholm's voice omni (it reads Swedish and English) */
 const stemmer = JSON.parse(fs.readFileSync(path.join(HERE, 'stemmer.json'), 'utf8'));
-const engelska = new Set();
-D.nivaer.forEach(function (nv) {
-  nv.uppgifter.forEach(function (u) {
-    engelska.add(D.fraga(u, nv)); engelska.add(D.bra(u, nv)); engelska.add(D.fel2(u, nv));
-  });
-});
 stemmer.forEach(function (p) {
-  if (engelska.has(p.text) && p.voice !== 'en-GB-SoniaNeural') felsa('engelsk mening med svensk röst: ' + p.text);
-  if (!engelska.has(p.text) && p.voice !== 'sv-SE-SofieNeural') felsa('svensk mening med engelsk röst: ' + p.text);
+  if (p.voice !== 'omni') felsa('mening utan omni-röst: ' + p.text);
 });
-ok('rätt röst per mening i stemmer.json');
+ok('omni-röst för varje mening i stemmer.json');
 
 /* ingen talsyntes, scriptordning, kodsnutt, vuxensektion, lgr22 */
 const appSrc = fs.readFileSync(path.join(PUB, 'app.js'), 'utf8');

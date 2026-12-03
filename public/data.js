@@ -22,11 +22,11 @@
   function fras(pos, obj) { return POS[pos].en + ' ' + OBJ[obj].en; }
 
   /* ------------------------------------------------------------------
-     NIVÅ 1 – Var är Kotten? Se på bilden och välj rätt engelsk rad.
+     NIVÅ 1 – Var är katten? Se på bilden och välj rätt engelsk rad.
      ------------------------------------------------------------------ */
   var niva1 = {
     nr: 1, namn: 'Nivå 1', typ: 'bild',
-    intro: 'Nivå 1. Var är Kotten? Lyssna och välj rätt rad.',
+    intro: 'Nivå 1. Var är katten? Lyssna och välj rätt rad.',
     fel1: 'Inte den. Lyssna på meningen en gång till och titta på bilden.',
     uppgifter: [
       { pos: 'in', obj: 'box', dist: ['on', 'next to'] },
@@ -36,10 +36,10 @@
       { pos: 'next to', obj: 'box', dist: ['behind', 'in'] }
     ]
   };
-  niva1.fraga = function (u) { return 'Where is Kotten?'; };
-  niva1.vis = function (u) { return 'Where is Kotten?'; };
-  niva1.bra = function (u) { return 'Yes! Kotten is ' + fras(u.pos, u.obj) + '.'; };
-  niva1.fel2 = function (u) { return 'Kotten is ' + fras(u.pos, u.obj) + '.'; };
+  niva1.fraga = function (u) { return 'Where is the cat?'; };
+  niva1.vis = function (u) { return 'Where is the cat?'; };
+  niva1.bra = function (u) { return 'Yes! The cat is ' + fras(u.pos, u.obj) + '.'; };
+  niva1.fel2 = function (u) { return 'The cat is ' + fras(u.pos, u.obj) + '.'; };
   niva1.alternativ = function (u) {
     var keys = [u.pos].concat(u.dist);
     return keys.map(function (k) {
@@ -62,10 +62,10 @@
       { pos: 'next to', obj: 'box', dist: ['behind', 'in front of'] }
     ]
   };
-  niva2.fraga = function (u) { return 'Put Kotten ' + fras(u.pos, u.obj) + '.'; };
-  niva2.vis = function (u) { return 'Put Kotten ' + fras(u.pos, u.obj) + '.'; };
-  niva2.bra = function (u) { return 'Yes! Kotten is ' + fras(u.pos, u.obj) + '.'; };
-  niva2.fel2 = function (u) { return 'Kotten is ' + fras(u.pos, u.obj) + '.'; };
+  niva2.fraga = function (u) { return 'Put the cat ' + fras(u.pos, u.obj) + '.'; };
+  niva2.vis = function (u) { return 'Put the cat ' + fras(u.pos, u.obj) + '.'; };
+  niva2.bra = function (u) { return 'Yes! The cat is ' + fras(u.pos, u.obj) + '.'; };
+  niva2.fel2 = function (u) { return 'The cat is ' + fras(u.pos, u.obj) + '.'; };
   niva2.alternativ = function (u) {
     var keys = [u.pos].concat(u.dist);
     return keys.map(function (k) {
@@ -88,10 +88,10 @@
       { pos: 'in front of', obj: 'box', dist: ['behind', 'under'] }
     ]
   };
-  niva3.fraga = function (u) { return 'Kotten is ' + fras(u.pos, u.obj) + '.'; };
-  niva3.vis = function (u) { return 'Kotten is ___ ' + OBJ[u.obj].en + '.'; };
-  niva3.bra = function (u) { return 'Yes! Kotten is ' + fras(u.pos, u.obj) + '.'; };
-  niva3.fel2 = function (u) { return 'Kotten is ' + fras(u.pos, u.obj) + '.'; };
+  niva3.fraga = function (u) { return 'The cat is ' + fras(u.pos, u.obj) + '.'; };
+  niva3.vis = function (u) { return 'The cat is ___ ' + OBJ[u.obj].en + '.'; };
+  niva3.bra = function (u) { return 'Yes! The cat is ' + fras(u.pos, u.obj) + '.'; };
+  niva3.fel2 = function (u) { return 'The cat is ' + fras(u.pos, u.obj) + '.'; };
   niva3.alternativ = function (u) {
     var keys = [u.pos].concat(u.dist);
     return keys.map(function (k) {

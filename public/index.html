@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Rumsorden – engelska rumsord, åk 4–6</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="skolappar:version" content="2">
+<meta name="skolappar:version" content="3">
 <meta name="skolappar:updated" content="2026-12-03">
 <meta name="description" content="Rumsorden i engelska åk 4–6: se på bilden och välj rätt engelskt rumsord – in, on, under, behind, in front of, next to. Frågorna läses upp med förinspelad röst.">
 <meta name="theme-color" content="#FBF7EF">
@@ -16,9 +16,8 @@
 <body>
 <div id="startskarm">
   <div class="startinre">
-    <div id="startkotte" aria-hidden="true"></div>
     <h1>Rumsorden</h1>
-    <p class="starttext">Var är Kotten? Först ser du på bilden och väljer rätt engelsk rad: <em>in the box</em>, <em>on the box</em>, <em>under the table</em>. Sedan lyssnar du på en instruktion och väljer den bild som stämmer. Till sist fattas ett ord i meningen och du väljer rätt rumsord. Fel kostar inget: rätt svar lyser upp efter två försök och du kör vidare.</p>
+    <p class="starttext">Var är katten? Först ser du på bilden och väljer rätt engelsk rad: <em>in the box</em>, <em>on the box</em>, <em>under the table</em>. Sedan lyssnar du på en instruktion och väljer den bild som stämmer. Till sist fattas ett ord i meningen och du väljer rätt rumsord. Fel kostar inget: rätt svar lyser upp efter två försök och du kör vidare.</p>
     <button id="spela" class="play" type="button">Spela</button>
     <p class="starttext liten">Åk 4–6, engelska. En runda tar ungefär fem minuter.</p>
     <div class="larare">
@@ -26,8 +25,9 @@
       <p><strong>Lgr22, engelska åk 4–6:</strong> ”Språkliga företeelser, däribland uttal, ord och fasta språkliga uttryck, grammatiska strukturer samt stavning, i det språk eleverna möter.” (EN.4-6.2.8) och ”Vardagliga situationer, intressen, personer, platser, aktiviteter och händelser.” (EN.4-6.1.2)</p>
       <p>Appen tränar de sex vanligaste rumsorden – <em>in, on, under, behind, in front of, next to</em> – i tre steg: känna igen frasen till en bild, förstå en muntlig instruktion och välja bild, och fylla i det ord som fattas i en mening. Varje mening sägs på engelska och står också skriven, så appen fungerar med ljudet avstängt.</p>
       <p>Rumsorden är hämtade ur det centrala innehållet för engelska åk 4–6 och citerade ordagrant ur Skolverket, Lgr22. Allt ritas i kod; inga bilder, typsnitt eller skript laddas utifrån förutom katalogens egen kodsnutt. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+      <p>Voice: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
     </div>
-    <p class="version">Version 2 · uppdaterad 2026-12-03</p>
+    <p class="version">Version 3 · uppdaterad 2026-12-03 · Röst: OmniVoice · CC BY-NC</p>
   </div>
 </div>
 
@@ -40,7 +40,7 @@
 
 <main id="spel" hidden>
   <p id="fragText" aria-live="polite"></p>
-  <div id="scen" role="img" aria-label="Bilden med Kotten">
+  <div id="scen" role="img" aria-label="Bilden med katten">
     <canvas id="duk"></canvas>
   </div>
   <div id="svar" role="group" aria-label="Svar"></div>

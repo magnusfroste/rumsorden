@@ -22,8 +22,8 @@ function skicka(ev, extra) {
   if (window.skolappar && window.skolappar.event) window.skolappar.event(ev, extra);
 }
 
-/* ---------- Kotten: Skolappar's official pictures (kotten/*.svg) ----------
-   Years 4–6: no figure on the start screen, a small one on the result screen. */
+/* ---------- Kotten: Skolappar's official picture, only on the result screen ----------
+   Years 4–6: a small jublar.svg there; the game figure is a cat (bilder/katt.svg). */
 function kotten(uttryck) {
   return uttryck === 'firar' || uttryck === 'hejar'
     ? '<img src="kotten/jublar.svg" alt="" width="72" height="72">' : '';
@@ -53,19 +53,20 @@ function layout() {
     c.height = Math.round(cr.height * dpr);
     const cx = c.getContext('2d');
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ritaScen(cx, cr.width, cr.height, c.dataset.pos, c.dataset.obj);
+    ritaScen(cx, cr.width, cr.height, { pos: c.dataset.pos, obj: c.dataset.obj });
   });
 }
 
 /* ---------- ritade saker ---------- */
-const KOTTE_BILD = new Image();
-KOTTE_BILD.onload = function () { if (!$('#spel').hidden) layout(); };
-KOTTE_BILD.src = 'kotten/hej-utan.svg';
-function kotteRita(c, x, base, s) {
-  /* Kotten in the scene: Skolappar's official picture, feet on (x, base) */
-  if (!KOTTE_BILD.complete || !KOTTE_BILD.naturalWidth) return;
+const KATT_BILD = new Image();
+KATT_BILD.onload = function () { if (!$('#spel').hidden) layout(); };
+KATT_BILD.src = 'bilder/katt.svg';
+let utanKatt = false;
+function kattRita(c, x, base, s) {
+  /* the cat in the scene (drawn with Shipholm's draw), feet on (x, base) */
+  if (utanKatt || !KATT_BILD.complete || !KATT_BILD.naturalWidth) return;
   const d = s * 0.86;
-  c.drawImage(KOTTE_BILD, x - d / 2, base - d * 0.975, d, d);
+  c.drawImage(KATT_BILD, x - d / 2, base - d * 0.975, d, d);
 }
 
 function ladaRita(c, cx, base, bw, bh) {
@@ -118,43 +119,46 @@ function ritaScen(c, w, h, u, nv) {
     const bx = w * 0.58;
     if (pos === 'next to') {
       ladaRita(c, w * 0.68, floor, bw, bh);
-      kotteRita(c, w * 0.30, floor, s * 0.92);
+      kattRita(c, w * 0.30, floor, s * 0.92);
     } else if (pos === 'behind') {
-      kotteRita(c, bx, floor - bh * 0.42, s);
+      kattRita(c, bx, floor - bh * 0.42, s);
       ladaRita(c, bx, floor, bw, bh);
     } else if (pos === 'in') {
-      kotteRita(c, bx, floor - bh * 0.34, s);
+      kattRita(c, bx, floor - bh * 0.34, s);
       ladaRita(c, bx, floor, bw, bh);
     } else if (pos === 'on') {
       ladaRita(c, bx, floor, bw, bh);
-      kotteRita(c, bx, floor - bh, s * 0.86);
+      kattRita(c, bx, floor - bh, s * 0.86);
     } else { /* in front of */
       ladaRita(c, bx, floor, bw, bh);
-      kotteRita(c, w * 0.50, floor + h * 0.01, s);
+      kattRita(c, w * 0.50, floor + h * 0.01, s);
     }
   } else {
     const tx = w * 0.58;
     if (pos === 'next to') {
       bordRita(c, w * 0.68, floor, tw, th);
-      kotteRita(c, w * 0.28, floor, s * 0.86);
+      kattRita(c, w * 0.28, floor, s * 0.86);
     } else if (pos === 'behind') {
-      kotteRita(c, tx, floor - th * 0.30, s);
+      kattRita(c, tx, floor - th * 0.30, s);
       bordRita(c, tx, floor, tw, th);
     } else if (pos === 'under') {
       bordRita(c, tx, floor, tw, th);
-      kotteRita(c, tx, floor, s * 0.78);
+      kattRita(c, tx, floor, s * 0.78);
     } else if (pos === 'on') {
       bordRita(c, tx, floor, tw, th);
-      kotteRita(c, tx, floor - th - tw * 0.10, s * 0.74);
+      kattRita(c, tx, floor - th - tw * 0.10, s * 0.74);
     } else { /* in front of */
       bordRita(c, tx, floor, tw, th);
-      kotteRita(c, w * 0.48, floor + h * 0.01, s * 0.88);
+      kattRita(c, w * 0.48, floor + h * 0.01, s * 0.88);
     }
   }
 }
 
 function rita(c, w, h, u, nv) {
+  /* level 2: the big picture shows only the box or the table – the cat is in the three answers */
+  utanKatt = !!(nv && nv.typ === 'bildval');
   ritaScen(c, w, h, u, nv);
+  utanKatt = false;
 }
 
 /* ---------- uppgiftsflöde ---------- */
@@ -313,7 +317,6 @@ function init() {
   duk = $('#duk');
   ctx = duk.getContext('2d');
   scen = $('#scen');
-  $('#startkotte').innerHTML = kotten('glad');
 
   $('#spela').addEventListener('click', starta);
 
